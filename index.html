@@ -2,6 +2,18 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Возврат на исходный маршрут после редиректа из 404.html (SPA на GitHub Pages)
+      (function () {
+        try {
+          var p = sessionStorage.getItem("fz-spa-path");
+          if (p) {
+            sessionStorage.removeItem("fz-spa-path");
+            window.history.replaceState(null, "", p);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>ФармЗнание Клуб — клуб привилегий для фармацевтов</title>
